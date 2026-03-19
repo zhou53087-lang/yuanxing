@@ -31,7 +31,7 @@ export const PresetManager: React.FC = () => {
   const handleCreateNew = () => {
     setEditingId('new');
     setEditForm({
-      name: '新建筛选模式',
+      name: '新建筛选方案',
       description: '',
       criteria: {}
     });
@@ -63,15 +63,15 @@ export const PresetManager: React.FC = () => {
     <div className="p-8 max-w-5xl mx-auto space-y-8">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">筛选模式管理</h1>
-          <p className="text-slate-500 mt-2">自定义并保存常用的多条件组合筛选模式，以便在工作台快速调用。</p>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">筛选方案管理</h1>
+          <p className="text-slate-500 mt-2">自定义并保存常用的多条件组合筛选方案，以便在工作台快速调用。</p>
         </div>
         <button
           onClick={handleCreateNew}
           className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-sm"
         >
           <Plus className="w-5 h-5" />
-          <span>新建模式</span>
+          <span>新建方案</span>
         </button>
       </header>
 
@@ -283,7 +283,7 @@ export const PresetManager: React.FC = () => {
           >
              <div className="flex-1 space-y-4 w-full">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">模式名称</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">方案名称</label>
                     <input
                       type="text"
                       value={editForm.name || ''}
@@ -299,7 +299,7 @@ export const PresetManager: React.FC = () => {
                       value={editForm.description || ''}
                       onChange={e => setEditForm({ ...editForm, description: e.target.value })}
                       className="w-full border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500"
-                      placeholder="简短描述该模式的筛选逻辑"
+                      placeholder="简短描述该方案的筛选逻辑"
                     />
                   </div>
                   

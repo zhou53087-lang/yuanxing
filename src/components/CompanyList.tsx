@@ -1,15 +1,30 @@
 import React, { useState, useMemo } from 'react';
-import { Filter, Search, X, ChevronRight, FileText } from 'lucide-react';
+import { Filter, Search, X, ChevronRight, FileText, Save } from 'lucide-react';
 import { useAppContext } from '../store';
 import { Company, FilterCriteria } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 import { CompanyDetailModal } from './CompanyDetailModal';
 
 export const CompanyList: React.FC = () => {
-  const { companies, currentFilter, setCurrentFilter, presets } = useAppContext();
+  const { companies, currentFilter, setCurrentFilter, presets, setPresets } = useAppContext();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [showFilters, setShowFilters] = useState(false);
+  const [isSavingPreset, setIsSavingPreset] = useState(false);
+  const [newPresetName, setNewPresetName] = useState('');
+
+  const confirmSavePreset = () => {
+    if (!newPresetName.trim()) return;
+    const newPreset = {
+      id: `preset-${Date.now()}`,
+      name: newPresetName,
+      description: '从企业列表保存的自定义筛选方案',
+      criteria: { ...currentFilter }
+    };
+    setPresets([...presets, newPreset]);
+    setIsSavingPreset(false);
+    setNewPresetName('');
+  };
 
   // Apply filters
   const filteredCompanies = useMemo(() => {
@@ -124,7 +139,7 @@ export const CompanyList: React.FC = () => {
               <div className="pt-4 border-t border-slate-100 pb-2">
                 {/* Presets Quick Select */}
                 <div className="flex items-center space-x-3 mb-6">
-                  <span className="text-sm font-medium text-slate-700">快速应用模式：</span>
+                  <span className="text-sm font-medium text-slate-700">快速应用方案：</span>
                   {presets.map(p => (
                     <button
                       key={p.id}
@@ -224,6 +239,32 @@ export const CompanyList: React.FC = () => {
                     </div>
                   </div>
 
+                </div>
+
+                {/* Save Preset Footer */}
+                <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end items-center">
+                  {isSavingPreset ? (
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="text"
+                        placeholder="输入方案名称"
+                        value={newPresetName}
+                        onChange={e => setNewPresetName(e.target.value)}
+                        className="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+                        autoFocus
+                      />
+                      <button onClick={confirmSavePreset} className="px-3 py-1.5 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition-colors">保存</button>
+                      <button onClick={() => { setIsSavingPreset(false); setNewPresetName(''); }} className="px-3 py-1.5 text-slate-500 hover:bg-slate-100 text-sm rounded-lg transition-colors">取消</button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => setIsSavingPreset(true)}
+                      className="flex items-center space-x-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium px-4 py-2 hover:bg-indigo-50 rounded-xl transition-colors"
+                    >
+                      <Save className="w-4 h-4" />
+                      <span>保存为新筛选方案</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.div>

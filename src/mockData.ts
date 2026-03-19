@@ -54,7 +54,7 @@ export const mockCompanies = generateMockCompanies();
 export const defaultPresets: FilterPreset[] = [
   {
     id: 'preset-1',
-    name: '优质高潜案件 (模式一)',
+    name: '优质高潜方案',
     description: '注册资本≥500万、一人公司、成立≥3年、在营、有大额诉讼',
     criteria: {
       minCapital: 500,

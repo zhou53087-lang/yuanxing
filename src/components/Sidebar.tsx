@@ -8,7 +8,7 @@ export const Sidebar: React.FC = () => {
   const navItems = [
     { id: 'dashboard', label: '工作台', icon: LayoutDashboard },
     { id: 'list', label: '企业列表', icon: List },
-    { id: 'presets', label: '筛选模式管理', icon: Settings },
+    { id: 'presets', label: '筛选方案管理', icon: Settings },
   ] as const;
 
   return (
