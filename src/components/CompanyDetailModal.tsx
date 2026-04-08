@@ -18,11 +18,11 @@ export const CompanyDetailModal: React.FC<Props> = ({ company, onClose }) => {
         { label: '统一社会信用代码', value: company.id },
         { label: '成立日期', value: company.establishedDate },
         { label: '经营状态', value: company.operatingStatus, isStatus: true },
-        { label: '年报是否正常', value: company.isAnnualReportNormal ? '是' : '否', isBool: true },
+        { label: '年报正常', value: company.isAnnualReportNormal ? '是' : '否', isBool: true },
         { label: '注册资本', value: `${company.registeredCapital} 万元` },
-        { label: '是否实缴', value: company.isPaidIn ? '是' : '否', isBool: true },
-        { label: '是否一人公司', value: company.isOnePerson ? '是' : '否', isBool: true },
-        { label: '是否货币出资', value: company.isMonetaryContribution ? '是' : '否', isBool: true },
+        { label: '注册资本实缴', value: company.isPaidIn ? '是' : '否', isBool: true },
+        { label: '一人公司', value: company.isOnePerson ? '是' : '否', isBool: true },
+        { label: '货币出资', value: company.isMonetaryContribution ? '是' : '否', isBool: true },
       ]
     },
     {
@@ -30,34 +30,34 @@ export const CompanyDetailModal: React.FC<Props> = ({ company, onClose }) => {
       icon: FileText,
       items: [
         { label: '参保人数', value: `${company.employeeCount} 人` },
-        { label: '是否存在资产', value: company.hasAssets ? '是' : '否', isBool: true },
-        { label: '不动产情况', value: company.hasImmovableProperty ? '有' : '无', isBool: true },
-        { label: '动产情况', value: company.hasMovableProperty ? '有' : '无', isBool: true },
-        { label: '是否有分支机构', value: company.hasBranch ? '是' : '否', isBool: true },
-        { label: '是否有对外投资', value: company.hasOutwardInvestment ? '是' : '否', isBool: true },
-        { label: '是否存在网络销售', value: company.hasOnlineSales ? '是' : '否', isBool: true },
-        { label: '是否有知识产权', value: company.hasIP ? '是' : '否', isBool: true },
-        { label: '近两年是否有中标', value: company.hasBidding ? '是' : '否', isBool: true },
-        { label: '是否有特殊资质/许可等', value: company.hasSpecialLicense ? '是' : '否', isBool: true },
+        { label: '资产', value: company.hasAssets ? '是' : '否', isBool: true },
+        { label: '不动产', value: company.hasImmovableProperty ? '有' : '无', isBool: true },
+        { label: '动产', value: company.hasMovableProperty ? '有' : '无', isBool: true },
+        { label: '分支机构', value: company.hasBranch ? '是' : '否', isBool: true },
+        { label: '对外投资', value: company.hasOutwardInvestment ? '是' : '否', isBool: true },
+        { label: '网络销售', value: company.hasOnlineSales ? '是' : '否', isBool: true },
+        { label: '知识产权', value: company.hasIP ? '是' : '否', isBool: true },
+        { label: '近两年中标', value: company.hasBidding ? '是' : '否', isBool: true },
+        { label: '特殊资质/许可/环评/排污等', value: company.hasSpecialLicense ? '是' : '否', isBool: true },
       ]
     },
     {
       title: '风险与诉讼',
       icon: Scale,
       items: [
-        { label: '是否有大额被告诉讼', value: company.hasLargeLitigation ? '是' : '否', isAlert: company.hasLargeLitigation },
-        { label: '是否有原告起诉(应收)', value: company.hasPlaintiffLitigation ? '是' : '否', isBool: true },
-        { label: '是否欠税', value: company.hasTaxArrears ? '是' : '否', isAlert: company.hasTaxArrears },
-        { label: '是否存在减资', value: company.hasCapitalReduction ? '是' : '否', isAlert: company.hasCapitalReduction },
+        { label: '单笔大额被告诉讼', value: company.hasLargeLitigation ? '是' : '否', isAlert: company.hasLargeLitigation },
+        { label: '原告起诉(应收)', value: company.hasPlaintiffLitigation ? '是' : '否', isBool: true },
+        { label: '欠税', value: company.hasTaxArrears ? '是' : '否', isAlert: company.hasTaxArrears },
+        { label: '减资(负债减资)', value: company.hasCapitalReduction ? '是' : '否', isAlert: company.hasCapitalReduction },
       ]
     },
     {
       title: '抵质押情况',
       icon: ShieldAlert,
       items: [
-        { label: '是否股权质押', value: company.hasEquityPledge ? '是' : '否', isAlert: company.hasEquityPledge },
-        { label: '是否动产抵押', value: company.hasMovableMortgage ? '是' : '否', isAlert: company.hasMovableMortgage },
-        { label: '是否不动产抵押', value: company.hasImmovableMortgage ? '是' : '否', isAlert: company.hasImmovableMortgage },
+        { label: '股权质押', value: company.hasEquityPledge ? '是' : '否', isAlert: company.hasEquityPledge },
+        { label: '动产抵押', value: company.hasMovableMortgage ? '是' : '否', isAlert: company.hasMovableMortgage },
+        { label: '不动产抵押', value: company.hasImmovableMortgage ? '是' : '否', isAlert: company.hasImmovableMortgage },
       ]
     }
   ];

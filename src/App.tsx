@@ -9,6 +9,7 @@ import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { CompanyList } from './components/CompanyList';
 import { PresetManager } from './components/PresetManager';
+import { PropertyMining } from './components/PropertyMining';
 
 const AppContent: React.FC = () => {
   const { activeTab } = useAppContext();
@@ -19,6 +20,7 @@ const AppContent: React.FC = () => {
       <main className="flex-1 overflow-y-auto">
         {activeTab === 'dashboard' && <Dashboard />}
         {activeTab === 'list' && <CompanyList />}
+        {activeTab === 'mining' && <PropertyMining />}
         {activeTab === 'presets' && <PresetManager />}
       </main>
     </div>

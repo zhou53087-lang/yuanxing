@@ -21,17 +21,17 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="p-8 max-w-6xl mx-auto space-y-8">
+    <div className="p-6 max-w-6xl mx-auto space-y-6">
       <header>
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight">工作台</h1>
-        <p className="text-slate-500 mt-2">导入企业名单，快速筛选优质案件线索。</p>
+        <p className="text-slate-500 mt-1">导入企业名单，快速筛选优质案件线索。</p>
       </header>
 
       {/* Import Section */}
       <motion.section 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center space-y-6"
+        className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center space-y-4"
       >
         <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center">
           <FileSpreadsheet className="w-10 h-10 text-indigo-600" />
@@ -81,7 +81,7 @@ export const Dashboard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="space-y-6"
+          className="space-y-4"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold text-slate-800 flex items-center">
@@ -96,12 +96,12 @@ export const Dashboard: React.FC = () => {
             </button>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {presets.slice(0, 3).map((preset, index) => (
               <motion.div
                 key={preset.id}
                 whileHover={{ y: -4 }}
-                className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-200 hover:shadow-md transition-all cursor-pointer group"
+                className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-200 hover:shadow-md transition-all cursor-pointer group"
                 onClick={() => applyPreset(preset)}
               >
                 <div className="flex items-start justify-between">

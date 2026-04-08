@@ -77,3 +77,35 @@ export interface FilterPreset {
   description: string;
   criteria: FilterCriteria;
 }
+
+export type PropertyType = '对外投资' | '专利' | '房产' | '应收账款' | '媒体账号';
+
+export interface PropertyItem {
+  id: string;
+  type: PropertyType;
+  title: string;
+  subTitle?: string;
+  tags: string[];
+  date?: string;
+  status?: string;
+  source: string;
+  details: {
+    label: string;
+    value: string;
+  }[];
+  description?: string;
+}
+
+export interface CompanyPropertyMining {
+  companyId: string;
+  companyName: string;
+  summary: {
+    investmentCount: number;
+    patentCount: number;
+    landCount: number;
+    receivableCount: number;
+    mediaCount: number;
+  };
+  items: PropertyItem[];
+  lastMinedAt: string;
+}

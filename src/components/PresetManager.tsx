@@ -47,24 +47,41 @@ export const PresetManager: React.FC = () => {
     });
   };
 
-  const FilterCheckbox = ({ label, field }: { label: string, field: keyof FilterCriteria }) => (
-    <label className="flex items-center space-x-2 text-sm text-slate-700 cursor-pointer hover:text-indigo-600 transition-colors">
-      <input
-        type="checkbox"
-        className="rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
-        checked={editForm.criteria?.[field] as boolean || false}
-        onChange={(e) => updateCriteria(field, e.target.checked ? true : undefined)}
-      />
-      <span>{label}</span>
-    </label>
-  );
+  const FilterToggle = ({ label, field, options = ['不限', '有', '无'] }: { label: string, field: keyof FilterCriteria, options?: [string, string, string] }) => {
+    const value = editForm.criteria?.[field];
+    return (
+      <div className="flex items-center justify-between py-1 group">
+        <span className="text-sm text-slate-700 group-hover:text-indigo-600 transition-colors">{label}</span>
+        <div className="flex bg-slate-100/80 p-0.5 rounded-lg border border-slate-200/60 shadow-inner">
+          <button
+            onClick={() => updateCriteria(field, undefined)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-all duration-200 ${value === undefined ? 'bg-white shadow-sm text-slate-800 font-medium' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+          >
+            {options[0]}
+          </button>
+          <button
+            onClick={() => updateCriteria(field, true)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-all duration-200 ${value === true ? 'bg-indigo-500 shadow-sm text-white font-medium' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+          >
+            {options[1]}
+          </button>
+          <button
+            onClick={() => updateCriteria(field, false)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-all duration-200 ${value === false ? 'bg-rose-500 shadow-sm text-white font-medium' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+          >
+            {options[2]}
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <div className="p-8 max-w-5xl mx-auto space-y-8">
+    <div className="p-6 max-w-5xl mx-auto space-y-6">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">筛选方案管理</h1>
-          <p className="text-slate-500 mt-2">自定义并保存常用的多条件组合筛选方案，以便在工作台快速调用。</p>
+          <p className="text-slate-500 mt-1">自定义并保存常用的多条件组合筛选方案，以便在工作台快速调用。</p>
         </div>
         <button
           onClick={handleCreateNew}
@@ -75,7 +92,7 @@ export const PresetManager: React.FC = () => {
         </button>
       </header>
 
-      <div className="grid grid-cols-1 gap-6">
+      <div className="grid grid-cols-1 gap-4">
         <AnimatePresence>
           {presets.map(preset => (
             <motion.div
@@ -88,7 +105,7 @@ export const PresetManager: React.FC = () => {
               {editingId === preset.id ? (
                 <div className="flex-1 space-y-4 w-full">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">模式名称</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">方案名称</label>
                     <input
                       type="text"
                       value={editForm.name || ''}
@@ -146,39 +163,41 @@ export const PresetManager: React.FC = () => {
                           <option value="3">3年以上</option>
                           <option value="5">5年以上</option>
                         </select>
-                        <FilterCheckbox label="年报正常" field="isAnnualReportNormal" />
-                        <FilterCheckbox label="一人公司" field="isOnePerson" />
-                        <FilterCheckbox label="是否实缴" field="isPaidIn" />
+                        <FilterToggle label="年报正常" field="isAnnualReportNormal" options={['不限', '是', '否']} />
+                        <FilterToggle label="一人公司" field="isOnePerson" options={['不限', '是', '否']} />
+                        <FilterToggle label="注册资本实缴" field="isPaidIn" options={['不限', '是', '否']} />
+                        <FilterToggle label="货币出资" field="isMonetaryContribution" options={['不限', '是', '否']} />
                       </div>
 
                       {/* Column 2: Assets */}
-                      <div className="space-y-3">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1">资产与经营</h5>
-                        <FilterCheckbox label="存在资产" field="hasAssets" />
-                        <FilterCheckbox label="有不动产" field="hasImmovableProperty" />
-                        <FilterCheckbox label="有动产" field="hasMovableProperty" />
-                        <FilterCheckbox label="有分支机构" field="hasBranch" />
-                        <FilterCheckbox label="有对外投资" field="hasOutwardInvestment" />
-                        <FilterCheckbox label="有网络销售" field="hasOnlineSales" />
-                        <FilterCheckbox label="有知识产权" field="hasIP" />
-                        <FilterCheckbox label="近两年中标" field="hasBidding" />
+                      <div className="space-y-1">
+                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1 mb-2">资产与经营</h5>
+                        <FilterToggle label="资产" field="hasAssets" />
+                        <FilterToggle label="不动产" field="hasImmovableProperty" />
+                        <FilterToggle label="动产" field="hasMovableProperty" />
+                        <FilterToggle label="分支机构" field="hasBranch" />
+                        <FilterToggle label="对外投资" field="hasOutwardInvestment" />
+                        <FilterToggle label="网络销售" field="hasOnlineSales" />
+                        <FilterToggle label="知识产权" field="hasIP" />
+                        <FilterToggle label="近两年中标" field="hasBidding" />
+                        <FilterToggle label="特殊资质/许可/环评/排污等" field="hasSpecialLicense" />
                       </div>
 
                       {/* Column 3: Risk */}
-                      <div className="space-y-3">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1">风险与诉讼</h5>
-                        <FilterCheckbox label="有大额被告诉讼" field="hasLargeLitigation" />
-                        <FilterCheckbox label="有原告起诉(应收)" field="hasPlaintiffLitigation" />
-                        <FilterCheckbox label="是否欠税" field="hasTaxArrears" />
-                        <FilterCheckbox label="存在减资" field="hasCapitalReduction" />
+                      <div className="space-y-1">
+                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1 mb-2">风险与诉讼</h5>
+                        <FilterToggle label="单笔大额被告诉讼" field="hasLargeLitigation" />
+                        <FilterToggle label="原告起诉(应收)" field="hasPlaintiffLitigation" />
+                        <FilterToggle label="欠税" field="hasTaxArrears" options={['不限', '是', '否']} />
+                        <FilterToggle label="减资(负债减资)" field="hasCapitalReduction" options={['不限', '是', '否']} />
                       </div>
 
                       {/* Column 4: Pledge */}
-                      <div className="space-y-3">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1">抵质押情况</h5>
-                        <FilterCheckbox label="有股权质押" field="hasEquityPledge" />
-                        <FilterCheckbox label="有动产抵押" field="hasMovableMortgage" />
-                        <FilterCheckbox label="有不动产抵押" field="hasImmovableMortgage" />
+                      <div className="space-y-1">
+                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1 mb-2">抵质押情况</h5>
+                        <FilterToggle label="股权质押" field="hasEquityPledge" />
+                        <FilterToggle label="动产抵押" field="hasMovableMortgage" />
+                        <FilterToggle label="不动产抵押" field="hasImmovableMortgage" />
                       </div>
                     </div>
                   </div>
@@ -232,12 +251,12 @@ export const PresetManager: React.FC = () => {
                       )}
                       {preset.criteria.hasAssets && (
                         <span className="px-2.5 py-1 bg-purple-50 text-purple-700 text-xs rounded-md border border-purple-100">
-                          存在资产
+                          资产
                         </span>
                       )}
                       {preset.criteria.hasImmovableProperty && (
                         <span className="px-2.5 py-1 bg-purple-50 text-purple-700 text-xs rounded-md border border-purple-100">
-                          有不动产
+                          不动产
                         </span>
                       )}
                       {preset.criteria.hasTaxArrears && (
@@ -343,39 +362,41 @@ export const PresetManager: React.FC = () => {
                           <option value="3">3年以上</option>
                           <option value="5">5年以上</option>
                         </select>
-                        <FilterCheckbox label="年报正常" field="isAnnualReportNormal" />
-                        <FilterCheckbox label="一人公司" field="isOnePerson" />
-                        <FilterCheckbox label="是否实缴" field="isPaidIn" />
+                        <FilterToggle label="年报正常" field="isAnnualReportNormal" options={['不限', '是', '否']} />
+                        <FilterToggle label="一人公司" field="isOnePerson" options={['不限', '是', '否']} />
+                        <FilterToggle label="注册资本实缴" field="isPaidIn" options={['不限', '是', '否']} />
+                        <FilterToggle label="货币出资" field="isMonetaryContribution" options={['不限', '是', '否']} />
                       </div>
 
                       {/* Column 2: Assets */}
-                      <div className="space-y-3">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1">资产与经营</h5>
-                        <FilterCheckbox label="存在资产" field="hasAssets" />
-                        <FilterCheckbox label="有不动产" field="hasImmovableProperty" />
-                        <FilterCheckbox label="有动产" field="hasMovableProperty" />
-                        <FilterCheckbox label="有分支机构" field="hasBranch" />
-                        <FilterCheckbox label="有对外投资" field="hasOutwardInvestment" />
-                        <FilterCheckbox label="有网络销售" field="hasOnlineSales" />
-                        <FilterCheckbox label="有知识产权" field="hasIP" />
-                        <FilterCheckbox label="近两年中标" field="hasBidding" />
+                      <div className="space-y-1">
+                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1 mb-2">资产与经营</h5>
+                        <FilterToggle label="资产" field="hasAssets" />
+                        <FilterToggle label="不动产" field="hasImmovableProperty" />
+                        <FilterToggle label="动产" field="hasMovableProperty" />
+                        <FilterToggle label="分支机构" field="hasBranch" />
+                        <FilterToggle label="对外投资" field="hasOutwardInvestment" />
+                        <FilterToggle label="网络销售" field="hasOnlineSales" />
+                        <FilterToggle label="知识产权" field="hasIP" />
+                        <FilterToggle label="近两年中标" field="hasBidding" />
+                        <FilterToggle label="特殊资质/许可/环评/排污等" field="hasSpecialLicense" />
                       </div>
 
                       {/* Column 3: Risk */}
-                      <div className="space-y-3">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1">风险与诉讼</h5>
-                        <FilterCheckbox label="有大额被告诉讼" field="hasLargeLitigation" />
-                        <FilterCheckbox label="有原告起诉(应收)" field="hasPlaintiffLitigation" />
-                        <FilterCheckbox label="是否欠税" field="hasTaxArrears" />
-                        <FilterCheckbox label="存在减资" field="hasCapitalReduction" />
+                      <div className="space-y-1">
+                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1 mb-2">风险与诉讼</h5>
+                        <FilterToggle label="单笔大额被告诉讼" field="hasLargeLitigation" />
+                        <FilterToggle label="原告起诉(应收)" field="hasPlaintiffLitigation" />
+                        <FilterToggle label="欠税" field="hasTaxArrears" options={['不限', '是', '否']} />
+                        <FilterToggle label="减资(负债减资)" field="hasCapitalReduction" options={['不限', '是', '否']} />
                       </div>
 
                       {/* Column 4: Pledge */}
-                      <div className="space-y-3">
-                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1">抵质押情况</h5>
-                        <FilterCheckbox label="有股权质押" field="hasEquityPledge" />
-                        <FilterCheckbox label="有动产抵押" field="hasMovableMortgage" />
-                        <FilterCheckbox label="有不动产抵押" field="hasImmovableMortgage" />
+                      <div className="space-y-1">
+                        <h5 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-200 pb-1 mb-2">抵质押情况</h5>
+                        <FilterToggle label="股权质押" field="hasEquityPledge" />
+                        <FilterToggle label="动产抵押" field="hasMovableMortgage" />
+                        <FilterToggle label="不动产抵押" field="hasImmovableMortgage" />
                       </div>
                     </div>
                   </div>

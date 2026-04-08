@@ -74,23 +74,40 @@ export const CompanyList: React.FC = () => {
     setCurrentFilter({ ...currentFilter, [key]: value });
   };
 
-  const FilterCheckbox = ({ label, field }: { label: string, field: keyof FilterCriteria }) => (
-    <label className="flex items-center space-x-2 text-sm text-slate-700 cursor-pointer hover:text-indigo-600 transition-colors">
-      <input
-        type="checkbox"
-        className="rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
-        checked={currentFilter[field] as boolean || false}
-        onChange={(e) => handleFilterChange(field, e.target.checked ? true : undefined)}
-      />
-      <span>{label}</span>
-    </label>
-  );
+  const FilterToggle = ({ label, field, options = ['不限', '有', '无'] }: { label: string, field: keyof FilterCriteria, options?: [string, string, string] }) => {
+    const value = currentFilter[field];
+    return (
+      <div className="flex items-center justify-between py-1 group">
+        <span className="text-sm text-slate-700 group-hover:text-indigo-600 transition-colors">{label}</span>
+        <div className="flex bg-slate-100/80 p-0.5 rounded-lg border border-slate-200/60 shadow-inner">
+          <button
+            onClick={() => handleFilterChange(field, undefined)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-all duration-200 ${value === undefined ? 'bg-white shadow-sm text-slate-800 font-medium' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+          >
+            {options[0]}
+          </button>
+          <button
+            onClick={() => handleFilterChange(field, true)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-all duration-200 ${value === true ? 'bg-indigo-500 shadow-sm text-white font-medium' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+          >
+            {options[1]}
+          </button>
+          <button
+            onClick={() => handleFilterChange(field, false)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-all duration-200 ${value === false ? 'bg-rose-500 shadow-sm text-white font-medium' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'}`}
+          >
+            {options[2]}
+          </button>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="flex flex-col h-full bg-slate-50">
       {/* Header & Search */}
-      <div className="bg-white border-b border-slate-200 p-6 sticky top-0 z-10">
-        <div className="flex items-center justify-between mb-6">
+      <div className="bg-white border-b border-slate-200 p-4 sticky top-0 z-10">
+        <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">企业列表与初筛</h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -138,7 +155,7 @@ export const CompanyList: React.FC = () => {
             >
               <div className="pt-4 border-t border-slate-100 pb-2">
                 {/* Presets Quick Select */}
-                <div className="flex items-center space-x-3 mb-6">
+                <div className="flex items-center space-x-3 mb-4">
                   <span className="text-sm font-medium text-slate-700">快速应用方案：</span>
                   {presets.map(p => (
                     <button
@@ -154,7 +171,7 @@ export const CompanyList: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   {/* Column 1: Basic & Status */}
                   <div className="space-y-4">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">基础与状态</h3>
@@ -192,10 +209,10 @@ export const CompanyList: React.FC = () => {
                         <option value="10">10年以上</option>
                       </select>
                       <div className="pt-2 space-y-2">
-                        <FilterCheckbox label="年报正常" field="isAnnualReportNormal" />
-                        <FilterCheckbox label="一人公司" field="isOnePerson" />
-                        <FilterCheckbox label="是否实缴" field="isPaidIn" />
-                        <FilterCheckbox label="货币出资" field="isMonetaryContribution" />
+                        <FilterToggle label="年报正常" field="isAnnualReportNormal" options={['不限', '是', '否']} />
+                        <FilterToggle label="一人公司" field="isOnePerson" options={['不限', '是', '否']} />
+                        <FilterToggle label="注册资本实缴" field="isPaidIn" options={['不限', '是', '否']} />
+                        <FilterToggle label="货币出资" field="isMonetaryContribution" options={['不限', '是', '否']} />
                       </div>
                     </div>
                   </div>
@@ -203,18 +220,16 @@ export const CompanyList: React.FC = () => {
                   {/* Column 2: Assets & Operations */}
                   <div className="space-y-4">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">资产与经营</h3>
-                    <div className="grid grid-cols-2 gap-2">
-                      <FilterCheckbox label="存在资产" field="hasAssets" />
-                      <FilterCheckbox label="有不动产" field="hasImmovableProperty" />
-                      <FilterCheckbox label="有动产" field="hasMovableProperty" />
-                      <FilterCheckbox label="有分支机构" field="hasBranch" />
-                      <FilterCheckbox label="有对外投资" field="hasOutwardInvestment" />
-                      <FilterCheckbox label="有网络销售" field="hasOnlineSales" />
-                      <FilterCheckbox label="有知识产权" field="hasIP" />
-                      <FilterCheckbox label="近两年中标" field="hasBidding" />
-                      <div className="col-span-2">
-                        <FilterCheckbox label="有特殊资质/许可/环评/排污等" field="hasSpecialLicense" />
-                      </div>
+                    <div className="grid grid-cols-1 gap-2">
+                      <FilterToggle label="资产" field="hasAssets" />
+                      <FilterToggle label="不动产" field="hasImmovableProperty" />
+                      <FilterToggle label="动产" field="hasMovableProperty" />
+                      <FilterToggle label="分支机构" field="hasBranch" />
+                      <FilterToggle label="对外投资" field="hasOutwardInvestment" />
+                      <FilterToggle label="网络销售" field="hasOnlineSales" />
+                      <FilterToggle label="知识产权" field="hasIP" />
+                      <FilterToggle label="近两年中标" field="hasBidding" />
+                      <FilterToggle label="特殊资质/许可/环评/排污等" field="hasSpecialLicense" />
                     </div>
                   </div>
 
@@ -222,10 +237,10 @@ export const CompanyList: React.FC = () => {
                   <div className="space-y-4">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">风险与诉讼</h3>
                     <div className="space-y-2">
-                      <FilterCheckbox label="有单笔大额被告诉讼" field="hasLargeLitigation" />
-                      <FilterCheckbox label="有原告起诉(应收)" field="hasPlaintiffLitigation" />
-                      <FilterCheckbox label="是否欠税" field="hasTaxArrears" />
-                      <FilterCheckbox label="存在减资(负债减资)" field="hasCapitalReduction" />
+                      <FilterToggle label="单笔大额被告诉讼" field="hasLargeLitigation" />
+                      <FilterToggle label="原告起诉(应收)" field="hasPlaintiffLitigation" />
+                      <FilterToggle label="欠税" field="hasTaxArrears" options={['不限', '是', '否']} />
+                      <FilterToggle label="减资(负债减资)" field="hasCapitalReduction" options={['不限', '是', '否']} />
                     </div>
                   </div>
 
@@ -233,9 +248,9 @@ export const CompanyList: React.FC = () => {
                   <div className="space-y-4">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">抵质押情况</h3>
                     <div className="space-y-2">
-                      <FilterCheckbox label="有股权质押" field="hasEquityPledge" />
-                      <FilterCheckbox label="有动产抵押" field="hasMovableMortgage" />
-                      <FilterCheckbox label="有不动产抵押" field="hasImmovableMortgage" />
+                      <FilterToggle label="股权质押" field="hasEquityPledge" />
+                      <FilterToggle label="动产抵押" field="hasMovableMortgage" />
+                      <FilterToggle label="不动产抵押" field="hasImmovableMortgage" />
                     </div>
                   </div>
 
@@ -278,12 +293,12 @@ export const CompanyList: React.FC = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                <th className="p-4 font-semibold">企业名称</th>
-                <th className="p-4 font-semibold">注册资本</th>
-                <th className="p-4 font-semibold">成立日期</th>
-                <th className="p-4 font-semibold">状态</th>
-                <th className="p-4 font-semibold">关键标签</th>
-                <th className="p-4 font-semibold text-right">操作</th>
+                <th className="p-3 font-semibold">企业名称</th>
+                <th className="p-3 font-semibold">注册资本</th>
+                <th className="p-3 font-semibold">成立日期</th>
+                <th className="p-3 font-semibold">状态</th>
+                <th className="p-3 font-semibold">关键标签</th>
+                <th className="p-3 font-semibold text-right">操作</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -302,7 +317,7 @@ export const CompanyList: React.FC = () => {
                     className="hover:bg-slate-50 transition-colors cursor-pointer group"
                     onClick={() => setSelectedCompany(company)}
                   >
-                    <td className="p-4">
+                    <td className="p-3">
                       <div className="flex items-center space-x-3">
                         <div className="w-8 h-8 rounded bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">
                           {company.name.charAt(0)}
@@ -315,13 +330,13 @@ export const CompanyList: React.FC = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4 text-sm text-slate-700 font-mono">
+                    <td className="p-3 text-sm text-slate-700 font-mono">
                       {company.registeredCapital} 万
                     </td>
-                    <td className="p-4 text-sm text-slate-700">
+                    <td className="p-3 text-sm text-slate-700">
                       {company.establishedDate}
                     </td>
-                    <td className="p-4">
+                    <td className="p-3">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         company.operatingStatus === '在营' ? 'bg-emerald-100 text-emerald-800' :
                         company.operatingStatus === '吊销' ? 'bg-red-100 text-red-800' :
@@ -330,15 +345,15 @@ export const CompanyList: React.FC = () => {
                         {company.operatingStatus}
                       </span>
                     </td>
-                    <td className="p-4">
+                    <td className="p-3">
                       <div className="flex flex-wrap gap-1">
                         {company.isOnePerson && <span className="px-2 py-1 bg-blue-50 text-blue-700 text-[10px] rounded border border-blue-100">一人公司</span>}
-                        {company.hasAssets && <span className="px-2 py-1 bg-purple-50 text-purple-700 text-[10px] rounded border border-purple-100">有资产</span>}
-                        {company.hasLargeLitigation && <span className="px-2 py-1 bg-orange-50 text-orange-700 text-[10px] rounded border border-orange-100">大额诉讼</span>}
+                        {company.hasAssets && <span className="px-2 py-1 bg-purple-50 text-purple-700 text-[10px] rounded border border-purple-100">资产</span>}
+                        {company.hasLargeLitigation && <span className="px-2 py-1 bg-orange-50 text-orange-700 text-[10px] rounded border border-orange-100">单笔大额被告诉讼</span>}
                         {company.hasTaxArrears && <span className="px-2 py-1 bg-red-50 text-red-700 text-[10px] rounded border border-red-100">欠税</span>}
                       </div>
                     </td>
-                    <td className="p-4 text-right">
+                    <td className="p-3 text-right">
                       <button className="text-slate-400 group-hover:text-indigo-600 transition-colors p-2 hover:bg-indigo-50 rounded-full">
                         <ChevronRight className="w-5 h-5" />
                       </button>
