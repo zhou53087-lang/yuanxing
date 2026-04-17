@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { CompanyDetailModal } from './CompanyDetailModal';
 
 export const CompanyList: React.FC = () => {
-  const { companies, currentFilter, setCurrentFilter, presets, setPresets } = useAppContext();
+  const { companies, currentFilter, setCurrentFilter, presets, setPresets, latestBatchId } = useAppContext();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [showFilters, setShowFilters] = useState(false);
@@ -26,11 +26,30 @@ export const CompanyList: React.FC = () => {
     setNewPresetName('');
   };
 
+  const handleExportList = () => {
+    if (filteredCompanies.length === 0) return;
+    const header = '企业名称,统一社会信用代码,成立日期,经营状态,注册资本(万元),参保人数\n';
+    const rows = filteredCompanies.map(c => 
+      `"${c.name}","${c.id}","${c.establishedDate}","${c.operatingStatus}",${c.registeredCapital},${c.employeeCount}`
+    ).join('\n');
+    const content = header + rows;
+    const blob = new Blob([content], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `企业名单_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   // Apply filters
   const filteredCompanies = useMemo(() => {
     return companies.filter((company) => {
       // Search term
       if (searchTerm && !company.name.includes(searchTerm)) return false;
+
+      // Latest batch filter
+      if (currentFilter.onlyLatestBatch && latestBatchId && company.batchId !== latestBatchId) return false;
 
       // Basic
       if (currentFilter.minCapital && company.registeredCapital < currentFilter.minCapital) return false;
@@ -63,7 +82,7 @@ export const CompanyList: React.FC = () => {
 
       return true;
     });
-  }, [companies, currentFilter, searchTerm]);
+  }, [companies, currentFilter, searchTerm, latestBatchId]);
 
   const clearFilters = () => {
     setCurrentFilter({});
@@ -115,6 +134,15 @@ export const CompanyList: React.FC = () => {
             </p>
           </div>
           <div className="flex items-center space-x-4">
+            <label className="flex items-center space-x-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={currentFilter.onlyLatestBatch || false}
+                onChange={(e) => handleFilterChange('onlyLatestBatch', e.target.checked)}
+                className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+              />
+              <span className="text-sm font-medium text-slate-700">仅在最新导入名单中筛选</span>
+            </label>
             <div className="relative">
               <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
               <input
@@ -257,7 +285,16 @@ export const CompanyList: React.FC = () => {
                 </div>
 
                 {/* Save Preset Footer */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end items-center">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end items-center space-x-4">
+                  <button
+                    onClick={handleExportList}
+                    disabled={filteredCompanies.length === 0}
+                    className="flex items-center space-x-1 text-sm text-emerald-600 hover:text-emerald-700 font-medium px-4 py-2 hover:bg-emerald-50 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>导出企业名单</span>
+                  </button>
+                  
                   {isSavingPreset ? (
                     <div className="flex items-center space-x-2">
                       <input

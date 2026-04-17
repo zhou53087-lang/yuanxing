@@ -33,11 +33,31 @@ export interface Company {
   hasEquityPledge: boolean; // 是否股权质押
   hasMovableMortgage: boolean; // 是否动产抵押
   hasImmovableMortgage: boolean; // 是否不动产抵押
+
+  // 新增：批次与详情信息
+  batchId?: string; // 导入批次ID
+  details?: {
+    assets?: any[];
+    branch?: any[];
+    immovableProperty?: any[];
+    movableProperty?: any[];
+    ip?: any[];
+    bidding?: any[];
+    specialLicense?: any[];
+    litigation?: any[];
+    plaintiffLitigation?: any[];
+    taxArrears?: any[];
+    capitalReduction?: any[];
+    equityPledge?: any[];
+    movableMortgage?: any[];
+    immovableMortgage?: any[];
+  };
 }
 
 export interface FilterCriteria {
   minCapital?: number;
   maxCapital?: number;
+  onlyLatestBatch?: boolean;
   minEstablishedYears?: number;
   operatingStatus?: string[];
   

@@ -8,6 +8,7 @@ interface AppState {
   currentFilter: FilterCriteria;
   miningResults: CompanyPropertyMining[];
   activeTab: 'dashboard' | 'list' | 'presets' | 'mining';
+  latestBatchId: string | null;
   setCompanies: (companies: Company[]) => void;
   setPresets: (presets: FilterPreset[]) => void;
   setCurrentFilter: (filter: FilterCriteria) => void;
@@ -25,11 +26,15 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [currentFilter, setCurrentFilter] = useState<FilterCriteria>({});
   const [miningResults, setMiningResults] = useState<CompanyPropertyMining[]>(mockMiningResults);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'list' | 'presets' | 'mining'>('dashboard');
+  const [latestBatchId, setLatestBatchId] = useState<string | null>(null);
 
   const importCompanies = () => {
     // Mocking API call to Qichacha
     setTimeout(() => {
-      setCompanies(mockCompanies);
+      const newBatchId = `batch-${Date.now()}`;
+      const importedCompanies = mockCompanies.map(c => ({ ...c, batchId: newBatchId }));
+      setCompanies(prev => [...prev, ...importedCompanies]);
+      setLatestBatchId(newBatchId);
     }, 1500);
   };
 
@@ -46,6 +51,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         currentFilter,
         miningResults,
         activeTab,
+        latestBatchId,
         setCompanies,
         setPresets,
         setCurrentFilter,
